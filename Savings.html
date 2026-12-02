@@ -1,0 +1,185 @@
+<html>
+    <head>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <div class = "container">
+        <H1>SaveSmart</H1>
+    </head>
+
+    <body>
+           <div class="button">
+
+    
+    <a href="Budget.html">
+        💰 Budget 💰
+    </a>
+
+    <a href="Spending.html">
+        📊 Spending 📊
+    </a>
+
+    <a href="index.html">
+        🏠 Home Page 🏠
+    </a>
+               <style>
+         body {
+            background-image: url("bb.jpg");
+            background-size: cover;
+            background-attachment: fixed;
+            color: white;
+        }
+
+        header {
+            padding: 15px;
+        }
+        h1 {
+            color: white;
+        }
+        h2 {
+            color: #20a464;
+        }
+
+        h3 {
+            color: white;
+        }
+
+        p {
+            color: white;
+        }
+
+        label {
+            color: white;
+        }
+
+        main {
+
+            width: 80%;
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #20a464;
+            background-color: white;
+            color: black;
+        }
+
+        button {
+            background-color: #20a464;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #16804d;
+        }
+
+        #result {
+            border: 1px solid #20a464;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            text-align: center;
+        }
+    </style>
+    <img src="pg.webp" height="250px" width="500px">
+    <h2>Weekly Budget</h2>
+
+        <p>Enter your budget.</p>
+
+
+        <h3>Income</h3>
+
+        <label>Weekly Budget: £</label>
+
+        <input type="number" id="income">
+
+        <br><br>
+
+
+        <h3>Savings Pots</h3>
+
+        <label>Emergency Savings Contributions: £</label>
+
+        <input type="number" id="esContribution">
+
+        <br><br>
+
+        <label>Transport: £</label>
+
+        <input type="number" id="transport">
+
+        <br><br>
+
+        <label>Entertainment: £</label>
+
+        <input type="number" id="entertainment">
+
+        <br><br>
+
+        <label>Other: £</label>
+
+        <input type="number" id="other">
+
+        <br><br>
+
+
+        <button onclick="calculateBudget()">
+            Calculate Budget
+        </button>
+
+
+        <h3>Result</h3>
+
+        <p id="result">
+            Your result will appear here.
+        </p>
+
+<script>
+
+        function calculateBudget() {
+
+            let income = Number(document.getElementById("income").value);
+
+            let food = Number(document.getElementById("esContribution").value);
+
+            let transport = Number(document.getElementById("transport").value);
+
+            let entertainment = Number(document.getElementById("entertainment").value);
+
+            let other = Number(document.getElementById("other").value);
+
+
+            let expenses = food + transport + entertainment + other;
+
+            let moneyLeft = income - expenses;
+
+
+            document.getElementById("result").innerHTML =
+                "You have £" + moneyLeft.toFixed(2) + " left this week.";
+
+        }
+
+    </script>
+      <footer>
+
+        <p>© 2026 SaveSmart</p>
+
+        <p>A student finance project for codecamp 2026</p>
+
+    </footer>
+
+</div>
+    </body>
+</html>
